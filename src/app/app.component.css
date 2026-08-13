@@ -1,0 +1,128 @@
+﻿:host {
+  display: block;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.card {
+  width: min(900px, 100%);
+  background: #ffffff;
+  border: 1px solid #d9dbe0;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(10, 18, 38, 0.08);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subline {
+  color: #526077;
+  margin-top: 0.5rem;
+}
+
+.form {
+  margin-top: 1.25rem;
+}
+
+.form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #c1c7d0;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  border: 1px solid #16335f;
+  background: #1d4a8f;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button[disabled] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.message {
+  margin-top: 0.75rem;
+}
+
+.success {
+  color: #0f7a3d;
+}
+
+.error {
+  color: #b42318;
+}
+
+.table-header {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.table-wrap {
+  margin-top: 0.75rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 0.6rem;
+}
+
+a {
+  color: #1d4a8f;
+}
+
+.truncate {
+  max-width: 440px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .truncate {
+    max-width: 220px;
+  }
+}

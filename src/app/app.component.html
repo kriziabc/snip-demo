@@ -1,0 +1,67 @@
+﻿<main class="page">
+  <section class="card">
+    <h1>Snip</h1>
+    <p class="subline">Create short URLs and track redirects instantly.</p>
+
+    <form class="form" (submit)="submitUrl($event)">
+      <label for="url">URL to shorten</label>
+      <div class="row">
+        <input
+          id="url"
+          type="url"
+          placeholder="https://example.com"
+          [value]="urlInput()"
+          (input)="onInputChange($event)"
+          [disabled]="submitting()"
+        />
+        <button type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Saving...' : 'Shorten' }}
+        </button>
+      </div>
+    </form>
+
+    @if (successMessage()) {
+      <p class="message success">{{ successMessage() }}</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="message error">{{ errorMessage() }}</p>
+    }
+
+    <div class="table-header">
+      <h2>All Links</h2>
+      <button type="button" (click)="refreshLinks()" [disabled]="loading()">Refresh</button>
+    </div>
+
+    @if (loading()) {
+      <p>Loading links...</p>
+    } @else if (links().length === 0) {
+      <p>No links yet.</p>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Original URL</th>
+              <th>Hits</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (link of links(); track link.code) {
+              <tr>
+                <td>
+                  <a [href]="link.shortUrl" target="_blank" rel="noreferrer">{{ link.code }}</a>
+                </td>
+                <td class="truncate">
+                  <a [href]="link.url" target="_blank" rel="noreferrer">{{ link.url }}</a>
+                </td>
+                <td>{{ link.hits }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>
