@@ -1,11 +1,16 @@
 ﻿<main class="page">
-  <section class="card">
+  <!-- Hero -->
+  <div class="hero">
     <h1>Snip</h1>
     <p class="subline">Create short URLs and track redirects instantly.</p>
+  </div>
 
+  <!-- Card -->
+  <section class="card">
+    <!-- URL form -->
     <form class="form" (submit)="submitUrl($event)">
       <label for="url">URL to shorten</label>
-      <div class="row">
+      <div class="pill-row">
         <input
           id="url"
           type="url"
@@ -14,29 +19,30 @@
           (input)="onInputChange($event)"
           [disabled]="submitting()"
         />
-        <button type="submit" [disabled]="submitting()">
-          {{ submitting() ? 'Saving...' : 'Shorten' }}
+        <button type="submit" class="btn-shorten" [disabled]="submitting()">
+          {{ submitting() ? 'Saving…' : 'Shorten' }}
         </button>
       </div>
     </form>
 
     @if (successMessage()) {
-      <p class="message success">{{ successMessage() }}</p>
+      <p class="notice success">{{ successMessage() }}</p>
     }
 
     @if (errorMessage()) {
-      <p class="message error">{{ errorMessage() }}</p>
+      <p class="notice error">{{ errorMessage() }}</p>
     }
 
-    <div class="table-header">
+    <!-- Links list -->
+    <div class="links-header">
       <h2>All Links</h2>
-      <button type="button" (click)="refreshLinks()" [disabled]="loading()">Refresh</button>
+      <button type="button" class="btn-refresh" (click)="refreshLinks()" [disabled]="loading()">Refresh</button>
     </div>
 
     @if (loading()) {
-      <p>Loading links...</p>
+      <p class="empty-state">Loading…</p>
     } @else if (links().length === 0) {
-      <p>No links yet.</p>
+      <p class="empty-state">No links yet.</p>
     } @else {
       <div class="table-wrap">
         <table>
@@ -44,7 +50,7 @@
             <tr>
               <th>Code</th>
               <th>Original URL</th>
-              <th>Hits</th>
+              <th class="col-hits">Hits</th>
             </tr>
           </thead>
           <tbody>
@@ -56,7 +62,7 @@
                 <td class="truncate">
                   <a [href]="link.url" target="_blank" rel="noreferrer">{{ link.url }}</a>
                 </td>
-                <td>{{ link.hits }}</td>
+                <td class="col-hits">{{ link.hits }}</td>
               </tr>
             }
           </tbody>
